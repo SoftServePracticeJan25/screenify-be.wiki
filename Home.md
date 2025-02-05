@@ -1,0 +1,671 @@
+Welcome to the screenify-be wiki!
+# Screenify API Documentation
+
+## **Account Endpoints**
+
+### **1. User Login**
+`POST /api/account/login`
+- **Description:** Logs a user into the system.
+- **Request Body:**
+  ```json
+  {
+    "username": "string",
+    "password": "string"
+  }
+  ```
+- **Response:** Returns username,email,JWT token.
+
+### **2. User Registration**
+`POST /api/account/register`
+- **Description:** Creates a new user account.
+- **Request Body:**
+  ```json
+  {
+    "username": "string",
+    "email": "string",
+    "password": "string"
+  }
+  ```
+- **Response:** 200, returns username,email,JWT token.
+
+### **3. Get User Information**
+`GET /api/account/user-info`
+- **Description:** Returns the information of the currently authenticated user.
+- **Response:**
+  ```json
+  {
+    "email": "user@example.com"
+    "photoUrl": "https://example.com",
+    "username": "Tempest",
+    "id": "000adae0-cac0-000b-ae0-d00fb0b",
+    "reviewCount": 0,
+    "transactionCount": 0,
+    "role": "User"
+  }
+  ```
+
+---
+
+## **Movies Endpoints**
+
+### **1. Get Movies List**
+`GET /api/Movies`
+- **Description:** Returns a list of all movies.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "title": "Blockbuster",
+      "duration": 110,
+      "posterUrl": "string",
+      "genres": [
+        {
+          "id": 1,
+          "name": "Comedy"
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "name": "Johnny Depp",
+            "bio": null,
+            "birthDate": "2023-02-05T00:51:50.22",
+            "photoUrl": "https://example.com"
+          },
+          "roleName": {
+            "roleName": "Main character"
+          },
+          "characterName": "CoolMan"
+        }
+      ]
+    }
+  ]
+  ```
+
+### **2. Get Movie by ID**
+`GET /api/Movies/{id}`
+- **Description:** Retrieves movie details by its ID.
+- **Parameters:**
+  - `id` (required integer) - Movie ID.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "title": "Blockbuster",
+      "duration": 110,
+      "posterUrl": "string",
+      "genres": [
+        {
+          "id": 1,
+          "name": "Comedy"
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "name": "Johnny Depp",
+            "bio": null,
+            "birthDate": "2023-02-05T00:51:50.22",
+            "photoUrl": "https://example.com"
+          },
+          "roleName": {
+            "roleName": "Main character"
+          },
+          "characterName": "CoolMan"
+        }
+      ]
+    }
+  ]
+  ```
+
+### **3. Add a New Movie**
+`POST /api/movies`
+- **Description:** Adds a new movie to the system.
+- **Request Body:**
+  ```json
+  {
+    "title": "string",
+    "duration": 0,
+    "posterUrl": "string",
+    "genreIds": [
+      0
+    ],
+    "actors": [
+      {
+        "actorId": 0,
+        "actorRoleId": 0,
+        "characterName": "string"
+      }
+    ]
+  }
+  ```
+- **Response:** 200 Created.
+
+### **4. Update a Movie**
+`PUT /api/movies/{id}`
+- **Description:** Updates movie information.
+- **Parameters:**
+  - `id` (required integer) - Movie ID.
+- **Request Body:**
+  ```json
+  {
+    "title": "The Matrix Reloaded",
+    "duration": 138,
+    "posterUrl": "string",
+    "genreIds": [
+      2
+    ],
+    "actors": [
+      {
+        "actorId": 1,
+        "actorRoleId": 2,
+        "characterName": "Neo"
+      }
+    ]
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Delete a Movie**
+`DELETE /api/movies/{id}`
+- **Description:** Deletes a movie by its ID.
+- **Parameters:**
+  - `id` (required integer) - Movie ID.
+- **Response:** 204 No Content.
+
+---
+
+## **Actors Endpoints**
+
+### **1. Get Actors List**
+`GET /api/actor`
+- **Description:** Returns a list of all actors.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "name": "Johnny Depp",
+      "bio": "famous actor",
+      "birthDate": "2025-02-05",
+      "photoUrl": "https://example.com"
+    },
+    {
+      "id": 2,
+      "name": "Keanu Reevs",
+      "bio": "famous actor",
+      "birthDate": "2025-02-05",
+      "photoUrl": "https://example.com"
+    }
+  ]
+  ```
+
+### **2. Get Actor by ID**
+`GET /api/actor/{id}`
+- **Description:** Retrieves actor details.
+- **Parameters:**
+  - `id` (required integer) - Actor ID.
+- **Response:**
+  ```json
+  {
+    "id": 1,
+      "name": "Johnny Depp",
+      "bio": "famous actor",
+      "birthDate": "2025-02-05T00:51:50.22",
+      "photoUrl": "https://example.com"
+  }
+  ```
+
+### **3. Add a New Actor**
+`POST /api/actor`
+- **Description:** Adds a new actor.
+- **Request Body:**
+  ```json
+   {
+     "name": "string",
+     "bio": "string",
+     "birthDate": "2025-02-05T11:49:33.967Z",
+     "photoUrl": "string"
+   }
+  ```
+- **Response:** 200 OK.
+
+### **4. Update an Actor**
+`PUT /api/actor/{id}`
+- **Description:** Updates actor information.
+- **Parameters:**
+  - `id` (required integer) - Actor ID.
+- **Response Body:**
+  ```json
+  {
+    "id": 1,
+    "name": "Johnny Depp",
+    "bio": "famous actor",
+    "birthDate": "2023-02-05T00:51:50.22",
+    "photoUrl": "https://example.com"
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Delete an Actor**
+`DELETE /api/actor/{id}`
+- **Description:** Deletes an actor by ID.
+- **Parameters:**
+  - `id` (required integer) - Actor ID.
+- **Response:** 204 No Content.
+
+---
+
+## **ActorRole Endpoints**
+
+### **1. Get Actor Roles**
+`GET /api/actor-role`
+- **Description:** Retrieves a list of all actor roles.
+
+### **2. Get Actor Role by ID**
+`GET /api/actor-role/{id}`
+- **Description:** Retrieves details of a specific actor role.
+
+### **3. Add a New Actor Role**
+`POST /api/actor-role`
+- **Description:** Adds a new actor role.
+
+### **4. Update an Actor Role**
+`PUT /api/actor-role/{id}`
+- **Description:** Updates an existing actor role.
+
+### **5. Delete an Actor Role**
+`DELETE /api/actor-role/{id}`
+- **Description:** Deletes an actor role by ID.
+
+---
+
+## **CinemaType Endpoints**
+
+### **1. Get Cinema Types**
+`GET /api/cinematype`
+- **Description:** Retrieves a list of all cinema types.
+
+### **2. Get Cinema Type by ID**
+`GET /api/cinematype/{id}`
+- **Description:** Retrieves details of a specific cinema type.
+
+### **3. Add a New Cinema Type**
+`POST /api/cinematype`
+- **Description:** Adds a new cinema type.
+
+### **4. Update a Cinema Type**
+`PUT /api/cinematype/{id}`
+- **Description:** Updates an existing cinema type.
+
+### **5. Delete a Cinema Type**
+`DELETE /api/cinematype/{id}`
+- **Description:** Deletes a cinema type by ID.
+
+---
+
+## **Genres Endpoints**
+
+### **1. Get Genres**
+`GET /api/genres`
+- **Description:** Retrieves a list of all movie genres.
+
+### **2. Get Genre by ID**
+`GET /api/genres/{id}`
+- **Description:** Retrieves details of a specific genre.
+
+### **3. Add a New Genre**
+`POST /api/genres`
+- **Description:** Adds a new genre.
+
+### **4. Update a Genre**
+`PUT /api/genres/{id}`
+- **Description:** Updates an existing genre.
+
+### **5. Delete a Genre**
+`DELETE /api/genres/{id}`
+- **Description:** Deletes a genre by ID.
+
+---
+
+## **MovieActor Endpoints**
+
+### **1. Get All Movie-Actor Relationships**
+`GET /api/movie-actor`
+- **Description:** Retrieves all movie-actor relationships.
+
+### **2. Get Specific Movie-Actor Relationship**
+`GET /api/movie-actor/{movieId}/{actorId}`
+- **Description:** Retrieves the relationship between a specific movie and actor.
+- **Parameters:**
+  - `movieId` (required integer) - Movie ID.
+  - `actorId` (required integer) - Actor ID.
+
+### **3. Add Movie-Actor Relationship**
+`POST /api/movie-actor`
+- **Description:** Adds an actor to a movie.
+- **Request Body:**
+  ```json
+  {
+    "movieId": 0,
+    "actorId": 0,
+    "actorRoleId": 0,
+    "characterName": "string"
+  }
+  ```
+- **Response:** 201 Created.
+
+### **4. Update Movie-Actor Relationship**
+`PUT /api/movie-actor/{movieId}/{actorId}`
+- **Description:** Updates an existing relationship between a movie and an actor.
+- **Parameters:**
+  - `movieId` (required integer) - Movie ID.
+  - `actorId` (required integer) - Actor ID.
+- **Request Body:**
+  ```json
+  {
+    "actorRoleId": 0,
+    "characterName": "string"
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Delete Movie-Actor Relationship**
+`DELETE /api/movie-actor/{movieId}/{actorId}`
+- **Description:** Removes an actor from a movie.
+- **Parameters:**
+  - `movieId` (required integer) - Movie ID.
+  - `actorId` (required integer) - Actor ID.
+- **Response:** 204 No Content.
+
+---
+
+## **Review Endpoints**
+
+### **1. Get All Reviews**
+`GET /api/review`
+- **Description:** Retrieves all reviews for movies.
+- **Parameters:**
+  - `MovieId` (integer) - Movie ID.
+  - `AppUserId` (integer) - AppUser ID.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "rating": 1,
+      "comment": "Great movie!",    
+      "creationTime": "2024-02-05T12:00:00Z",
+      "likes": 5,
+      "movieId":1,
+      "madeBy": "tempest"
+    }
+  ]
+  ```
+
+### **2. Get Review by ID**
+`GET /api/review/{id}`
+- **Description:** Retrieves a specific review by its ID.
+- **Parameters:**
+  - `id` (integer) - Review ID.
+- **Response:**
+  ```json
+  {
+      "id": 1,
+      "rating": 1,
+      "comment": "Great movie!",    
+      "creationTime": "2024-02-05T12:00:00Z",
+      "likes": 5,
+      "movieId":1,
+      "madeBy": "tempest"
+    }
+  ```
+
+### **3. Add a New Review**
+`POST /api/review`
+- **Description:** Adds a new review for a movie.
+- **Request Body:**
+  ```json
+   {
+      "rating": 0,
+      "comment": "string",
+      "creationTime": "2025-02-05T12:34:46.276Z",
+      "likes": 0,
+      "movieId": 0,
+      "appUserId": "string"
+   }
+  ```
+- **Response:** 200 OK.
+
+### **4. Update a Review**
+`PUT /api/review/{id}`
+- **Description:** Updates an existing review.
+- **Parameters:**
+  - `id` (integer) - Review ID.
+- **Request Body:**
+  ```json
+  {
+    "rating": 4,
+    "comment": "Good, but could be better.",
+    "likes": 1
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Delete a Review**
+`DELETE /api/review/{id}`
+- **Description:** Deletes a review by ID.
+- **Parameters:**
+  - `id` (integer) - Review ID.
+- **Response:** 204 No Content.
+
+---
+
+## **Session Endpoints**
+
+### **1. Get All Sessions**
+`GET /api/session`
+- **Description:** Retrieves all movie sessions.
+- **Response:**
+  ```json
+  [
+    {
+      "startTime": "2025-02-05T12:38:29.76Z",
+      "price": 20,
+      "movieId": 1,
+      "roomId": 1
+    }
+  ]
+  ```
+
+### **2. Get Session by ID**
+`GET /api/session/{id}`
+- **Description:** Retrieves a specific movie session by its ID.
+- **Parameters:**
+  - `id` (integer) - Session ID.
+- **Response:**
+  ```json
+    {
+      "startTime": "2025-02-05T12:38:29.76Z",
+      "price": 20,
+      "movieId": 1,
+      "roomId": 1
+    }
+  ```
+
+### **3. Add a New Session**
+`POST /api/session`
+- **Description:** Adds a new movie session.
+- **Request Body:**
+  ```json
+  {
+      "startTime": "2025-02-05T12:38:29.76Z",
+      "price": 20,
+      "movieId": 1,
+      "roomId": 1
+  }
+  ```
+- **Response:** 200 OK.
+
+### **4. Update a Session**
+`PUT /api/session/{id}`
+- **Description:** Updates an existing movie session.
+- **Parameters:**
+  - `id` (required integer) - Session ID.
+- **Request Body:**
+  ```json
+  {
+      "startTime": "2025-02-05T12:38:29.76Z",
+      "price": 20,
+      "movieId": 1,
+      "roomId": 1
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Delete a Session**
+`DELETE /api/session/{id}`
+- **Description:** Deletes a movie session by ID.
+- **Parameters:**
+  - `id` (integer) - Session ID.
+- **Response:** 204 No Content.
+
+---
+
+## **Ticket Endpoints**
+
+### **1. Get All Tickets**
+`GET /api/ticket`
+- **Description:** Retrieves all purchased tickets.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "seatNum": 12,
+      "transactionId": 5,
+      "sessionId": 3
+    }
+  ]
+  ```
+
+### **2. Get Ticket by ID**
+`GET /api/ticket/{id}`
+- **Description:** Retrieves a specific ticket by its ID.
+- **Parameters:**
+  - `id` (required integer) - Ticket ID.
+- **Response:**
+  ```json
+  {
+    "id": 1,
+    "seatNum": 12,
+    "transactionId": 5,
+    "sessionId": 3
+  }
+  ```
+
+### **3. Purchase a Ticket**
+`POST /api/ticket`
+- **Description:** Purchases a new ticket for a movie session.
+- **Request Body:**
+  ```json
+  {
+    "seatNum": 0,
+    "transactionId": 0,
+    "sessionId": 0
+  }
+  ```
+- **Response:** 201 Created.
+
+### **4. Update a Ticket**
+`PUT /api/ticket/{id}`
+- **Description:** Updates an existing ticket.
+- **Parameters:**
+  - `id` (integer) - Ticket ID.
+- **Request Body:**
+  ```json
+  {
+    "seatNum": 15,
+    "transactionId": 7,
+    "sessionId": 4
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Cancel a Ticket**
+`DELETE /api/ticket/{id}`
+- **Description:** Cancels a ticket by ID.
+- **Parameters:**
+  - `id` (integer) - Ticket ID.
+- **Response:** 204 No Content.
+
+---
+
+## **Transaction Endpoints**
+
+### **1. Get All Transactions**
+`GET /api/transaction`
+- **Description:** Retrieves all transactions.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "sum": 20,
+      "creationTime": "2025-02-05T12:46:00.499"
+    }
+  ]
+  ```
+
+### **2. Get Transaction by ID**
+`GET /api/transaction/{id}`
+- **Description:** Retrieves a specific transaction by its ID.
+- **Parameters:**
+  - `id` (required integer) - Transaction ID.
+- **Response:**
+  ```json
+  {
+    "id": 1,
+    "sum": 20,
+    "creationTime": "2025-02-05T12:46:00.499"
+  }
+  ```
+
+### **3. Create a Transaction**
+`POST /api/transaction`
+- **Description:** Creates a new transaction.
+- **Request Body:**
+  ```json
+  {
+   "sum": 20,
+   "creationTime": "2025-02-05T12:46:00.499Z",
+   "appUserId": "000adae0-cac0-000b-ae00-d0000fb0000b"
+  }
+  ```
+- **Response:** 201 Created.
+
+### **4. Update a Transaction**
+`PUT /api/transaction/{id}`
+- **Description:** Updates an existing transaction.
+- **Parameters:**
+  - `id` (integer) - Transaction ID.
+- **Request Body:**
+  ```json
+  {
+   "sum": 20,
+   "creationTime": "2025-02-05T12:46:00.499Z",
+   "appUserId": "000adae0-cac0-000b-ae00-d0000fb0000b"
+  }
+  ```
+- **Response:** 200 OK.
+
+### **5. Delete a Transaction**
+`DELETE /api/transaction/{id}`
+- **Description:** Deletes a transaction by ID.
+- **Parameters:**
+  - `id` (required integer) - Transaction ID.
+- **Response:** 204 No Content.
+
+---
