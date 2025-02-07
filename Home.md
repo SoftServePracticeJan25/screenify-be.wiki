@@ -168,12 +168,29 @@ Welcome to the screenify-be wiki!
   ```
 - **Response:** 200 OK.
 
-### **5. Delete a Movie**
+### **5. Partially Update a Movie**  
+`PATCH /api/movies/{id}`  
+
+- **Description:** Allows partial updates to a movie, modifying only the provided fields without affecting others.  
+- **Parameters:**  
+  - `id` (required integer) - Movie ID.  
+
+- **Request Body (any combination of fields can be sent):**  
+  ```json
+  {
+    "title": "New Title",
+    "duration": 120,
+    "posterUrl": "https://example.com/new-poster.jpg",
+    "genreIds": [1, 3, 5]
+  }
+
+### **6. Delete a Movie**
 `DELETE /api/movies/{id}`
 - **Description:** Deletes a movie by its ID.
 - **Parameters:**
   - `id` (required integer) - Movie ID.
 - **Response:** 204 No Content.
+
 
 ---
 
