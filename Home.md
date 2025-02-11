@@ -197,6 +197,11 @@ Welcome to the screenify-be wiki!
   - `id` (required integer) - Movie ID.
 - **Response:** 204 No Content.
 
+### **7. GetRecommendations**  
+`GET /api/movies/recommended`  
+
+- **Description:** send the list of movies recommended by genres matching.  
+- **Role** [AllowAnonymous].
 
 ---
 
