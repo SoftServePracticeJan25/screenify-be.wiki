@@ -742,3 +742,54 @@ Welcome to the screenify-be wiki!
 - **Response:** 204 No Content.
 
 ---
+
+## **Statistic Endpoints**
+
+### **1. Best-Selling Movies**
+`GET /api/statistic/best-selling-movies`
+- **Description:** Returns a list of the best-selling movies based on the number of tickets sold.
+- **Role:** "Admin".
+- **Query Parameters:**
+  - StartDate string($date-time).
+  - EndDate string($date-time).
+- **Response:**
+  ```json
+  [
+    {
+       "movieId": 1,
+       "ticketsSold": 89
+    }
+  ]
+
+
+### **2. Best-Rated Movies**
+`GET /api/statistic/best-rated-movies`
+- **Description:** Returns a list of the best-rated movies based on the rating.
+- **Role:** "Admin".
+- **Query Parameters:**
+  - StartDate string($date-time).
+  - EndDate string($date-time).
+- **Response:**
+  ```json
+  [
+    {
+       "movieId": 1,
+       "rating": 6.5
+    }
+  ]
+
+### **3. Most-Popular genres**
+`GET /api/statistic/most-popular-genres`
+- **Description:** Returns a list of the most popular genres based on the number of tickets with such genre sold.
+- **Role:** "Admin".
+- **Query Parameters:**
+  - StartDate string($date-time).
+  - EndDate string($date-time).
+- **Response:**
+  ```json
+  [
+    {
+       "genreId": 1,
+       "ticketsSold": 92
+    }
+  ]
