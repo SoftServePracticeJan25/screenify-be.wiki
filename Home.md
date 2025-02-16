@@ -44,6 +44,79 @@ Welcome to the screenify-be wiki!
   }
   ```
 
+### **4. Refresh Access Token**
+`POST /api/account/refresh-token`  
+- **Description:** Generates a new access token using a valid refresh token.  
+- **Role:** `[AllowAnonymous]`  
+- **Request Body:**  
+  ```json
+  {
+    "refreshToken": "string"
+  }
+  ```
+- **Response:**  
+  ```json
+  {
+    "accessToken": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9...",
+    "refreshToken": "253809f9-92f0-4b8e-8523-7efb11970fd3"
+  }
+  ```
+
+---
+
+### **5. Confirm Email**
+`GET /api/account/confirm-email`  
+- **Description:** Confirms a user's email via a token.  
+- **Role:** `[AllowAnonymous]`  
+- **Query Parameters:**  
+  - `userId` (string) - The unique ID of the user.  
+  - `token` (string) - The email confirmation token.  
+- **Response:**  
+  ```json
+  {
+    "message": "Email confirmed successfully."
+  }
+  ```
+
+---
+
+### **6. Change Password**
+`POST /api/account/change-password`  
+- **Description:** Updates the authenticated user's password.  
+- **Role:** `[Authorize]`  
+- **Request Body:**  
+  ```json
+  {
+    "oldPassword": "string",
+    "newPassword": "G]/]S.R So.tKie*HUq<^nn-051JE)*v}>o/@,:9@cHXN/_PFbN\"T@2lNd<2Un]]QRDI].IEJ)B}Prlp~m}jp? ",
+    "confirmPassword": "string"
+  }
+  ```
+- **Response:**  
+  ```json
+  {
+    "message": "Password changed successfully."
+  }
+  ```
+
+---
+
+### **7. Change Username**
+`POST /api/account/change-username`  
+- **Description:** Updates the authenticated user's username.  
+- **Role:** `[Authorize]`  
+- **Request Body:**  
+  ```json
+  {
+    "newUsername": "QM2CAiL4.5wdOG8CG_iW"
+  }
+  ```
+- **Response:**  
+  ```json
+  {
+    "message": "Username updated successfully."
+  }
+
 ---
 
 ## **Movies Endpoints**
