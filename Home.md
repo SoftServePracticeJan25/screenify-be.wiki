@@ -671,6 +671,123 @@ Welcome to the screenify-be wiki!
 
 ---
 
+## **Rooms Endpoints**
+
+---
+
+### **1. Get All Rooms**  
+`GET /api/rooms`  
+- **Description:** Returns a list of all available rooms.  
+- **Role:** `[AllowAnonymous]`  
+- **Response:**  
+  ```json
+  [
+    {
+      "id": 1,
+      "name": "Mirage",
+      "seatsAmount": 70,
+      "cinemaTypeName": "2D"
+    },
+    {
+      "id": 2,
+      "name": "Red",
+      "seatsAmount": 66,
+      "cinemaTypeName": "3D"
+    },
+    {
+      "id": 3,
+      "name": "Yellow",
+      "seatsAmount": 55,
+      "cinemaTypeName": "3D"
+    }
+  ]
+  ```
+
+---
+
+### **2. Get Room by ID**  
+`GET /api/rooms/{id}`  
+- **Description:** Retrieves details of a specific room.  
+- **Role:** `[AllowAnonymous]`  
+- **Parameters:**  
+  - `id` (required integer) - The unique identifier of the room.  
+- **Response:**  
+  ```json
+  {
+    "id": 1,
+    "name": "Mirage",
+    "seatsAmount": 70,
+    "cinemaTypeName": "2D"
+  }
+  ```
+
+---
+
+### **3. Create a Room**  
+`POST /api/rooms`  
+- **Description:** Creates a new room.  
+- **Role:** `[Authorize(Roles = "Admin")]`  
+- **Request Body:**  
+  ```json
+  {
+    "name": "IMAX Hall",
+    "seatsAmount": 150,
+    "cinemaTypeId": 1
+  }
+  ```
+- **Response:**  
+  ```json
+  {
+    "id": 4,
+    "name": "IMAX Hall",
+    "seatsAmount": 150,
+    "cinemaTypeName": "IMAX"
+  }
+  ```
+
+---
+
+### **4. Update a Room**  
+`PUT /api/rooms/{id}`  
+- **Description:** Updates an existing room.  
+- **Role:** `[Authorize(Roles = "Admin")]`  
+- **Parameters:**  
+  - `id` (required integer) - The ID of the room to update.  
+- **Request Body:**  
+  ```json
+  {
+    "name": "VIP Hall",
+    "seatsAmount": 120,
+    "cinemaTypeId": 2
+  }
+  ```
+- **Response:**  
+  ```json
+  {
+    "id": 4,
+    "name": "VIP Hall",
+    "seatsAmount": 120,
+    "cinemaTypeName": "3D"
+  }
+  ```
+
+---
+
+### **5. Delete a Room**  
+`DELETE /api/rooms/{id}`  
+- **Description:** Deletes a room by ID.  
+- **Role:** `[Authorize(Roles = "Admin")]`  
+- **Parameters:**  
+  - `id` (required integer) - The ID of the room to delete.  
+- **Response:**  
+  - **`204 No Content`** (Room successfully deleted)  
+  - **`404 Not Found`** (If the room does not exist)  
+
+---
+
+
+---
+
 ## **Transaction Endpoints**
 
 ### **1. Get All Transactions**
