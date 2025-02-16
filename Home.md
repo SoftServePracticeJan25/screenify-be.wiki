@@ -119,6 +119,37 @@ Welcome to the screenify-be wiki!
 
 ---
 
+## **Avatar Endpoints**
+
+---
+
+### **1. Upload Avatar**
+`POST /api/user/upload-avatar`  
+- **Description:** Uploads a new avatar image for the authenticated user.  
+- **Role:** `[Authorize]`  
+- **Request Body (multipart/form-data):**  
+  - `file` (binary) - The avatar image file to upload.
+
+- **Response:**  
+  ```json
+  {
+    "message": "Avatar uploaded successfully."
+  }
+  ```
+
+---
+
+### **2. Get Avatar URL**
+`GET /api/user/get-avatar-url`  
+- **Description:** Retrieves the URL of the authenticated user's avatar.  
+- **Role:** `[Authorize]`  
+- **Response:**  
+  ```json
+  {
+    "avatarUrl": "https://screenifystorage.blob.core.windows.net/avatars/717f4679-9544-4023-8b23-b11a1dde7bc5.png"
+  }
+
+---
 ## **Movies Endpoints**
 
 ### **1. Get Movies List**
