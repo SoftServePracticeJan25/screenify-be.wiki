@@ -619,6 +619,7 @@ Welcome to the screenify-be wiki!
   ```json
   [
     {
+      "Id":1,
       "startTime": "2025-02-05T12:38:29.76Z",
       "price": 20,
       "movieId": 1,
@@ -636,6 +637,7 @@ Welcome to the screenify-be wiki!
 - **Response:**
   ```json
     {
+      "Id":1
       "startTime": "2025-02-05T12:38:29.76Z",
       "price": 20,
       "movieId": 1,
