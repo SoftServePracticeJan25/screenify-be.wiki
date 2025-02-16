@@ -155,6 +155,8 @@ Welcome to the screenify-be wiki!
 ### **1. Get Movies List**
 `GET /api/Movies`
 - **Description:** Returns a list of all movies.
+- **Query Parameters:**  
+  - `genreId` (int) - The ID of the genre.  
 - **Role** [AllowAnonymous].
 - **Response:**
   ```json
@@ -545,9 +547,9 @@ Welcome to the screenify-be wiki!
 `GET /api/review`
 - **Description:** Retrieves all reviews for movies.
 - **Role** [AllowAnonymous].
-- **Parameters:**
-  - `MovieId` (integer) - Movie ID.
-  - `AppUserId` (integer) - AppUser ID.
+- **Query Parameters:**  
+  - `movieId` (id) -  ID of the movie.  
+  - `AppUserId` (string) - The unique ID of the user.
 - **Response:**
   ```json
   [
@@ -645,6 +647,13 @@ Welcome to the screenify-be wiki!
 ### **1. Get All Sessions**
 `GET /api/session`
 - **Description:** Retrieves all movie sessions.
+- **Query Parameters:**  
+  - `StartDate` (string) -  StartDate of the session.  
+  - `EndDate` (string) -  EndDate of the session.
+  - `StartTime` (string) -  StartTime of the session.  
+  - `EndTime` (string) - EndTime of the session.
+  - `GenreId` (string) -  ID of the genre.  
+  - `MovieId` (string) -  ID of the movie.
 - **Role** [AllowAnonymous].
 - **Response:**
   ```json
@@ -723,6 +732,9 @@ Welcome to the screenify-be wiki!
 ### **1. Get All Tickets**
 `GET /api/ticket`
 - **Description:** Retrieves all purchased tickets.
+- **Query Parameters:**  
+  - `UserId` (string) -  The unique ID of the user.  
+  - `MovieId` (int) -  ID of the movie.
 - **Role** "Admin".
 - **Response:**
   ```json
