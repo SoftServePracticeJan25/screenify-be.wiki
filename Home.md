@@ -800,7 +800,8 @@ Welcome to the screenify-be wiki!
     {
       "id": 1,
       "sum": 20,
-      "creationTime": "2025-02-05T12:46:00.499"
+      "creationTime": "2025-02-05T12:46:00.499",
+      "appUserId": "000adae0-cac0-000b-ae00-d0000fb0000b"
     }
   ]
   ```
@@ -816,7 +817,8 @@ Welcome to the screenify-be wiki!
   {
     "id": 1,
     "sum": 20,
-    "creationTime": "2025-02-05T12:46:00.499"
+    "creationTime": "2025-02-05T12:46:00.499",
+    "appUserId": "000adae0-cac0-000b-ae00-d0000fb0000b"
   }
   ```
 
