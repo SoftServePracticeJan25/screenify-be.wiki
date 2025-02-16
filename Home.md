@@ -511,7 +511,22 @@ Welcome to the screenify-be wiki!
   ```
 - **Response:** 200 OK.
 
-### **5. Delete a Review**
+### **5.Partially Update a Review**
+`PATCH /api/review/{id}`
+- **Description:** Partially Updates an existing review.
+- **Role** "User(the owner of review),Admin".
+- **Parameters:**
+  - `id` (integer) - Review ID.
+- **Request Body:**
+  ```json
+  {
+    "rating": 4,
+    "comment": "Good, but could be better."
+  }
+  ```
+- **Response:** 200 OK.
+
+### **6. Delete a Review**
 `DELETE /api/review/{id}`
 - **Description:** Deletes a review by ID.
 - **Role** "User(the owner),Admin".
