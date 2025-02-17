@@ -686,7 +686,8 @@ Welcome to the screenify-be wiki!
       "startTime": "2025-02-05T12:38:29.76Z",
       "price": 20,
       "movieId": 1,
-      "roomId": 1
+      "roomId": 1,
+      "roomName":Blue
     }
   ]
   ```
@@ -704,7 +705,8 @@ Welcome to the screenify-be wiki!
       "startTime": "2025-02-05T12:38:29.76Z",
       "price": 20,
       "movieId": 1,
-      "roomId": 1
+      "roomId": 1,
+      "roomName":Blue
     }
   ```
 
