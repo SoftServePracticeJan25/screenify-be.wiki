@@ -43,8 +43,27 @@ Welcome to the screenify-be wiki!
     "role": "User"
   }
   ```
+### **4. Get All Users**
+`GET /api/account/user-info`
+- **Description:** Returns the information of all users.
+- **Response:**
+  ```json
+  {
+    "email": "user@example.com",
+    "photoUrl": "https://screenifystorage.blob.core.windows.net/avatars/717f4679-9544-4023-8b23-b11a1dde7bc5.png",
+    "username": "tempest",
+    "id": "df000c00-0e00-0000-be00-0f00e00b0efd",
+    "reviewCount": 0,
+    "transactionCount": 0,
+    "role": [
+      "User",
+      "Admin"
+    ],
+    "emailConfirmed": false
+  },
+  ```
 
-### **4. Refresh Access Token**
+### **5. Refresh Access Token**
 `POST /api/account/refresh-token`  
 - **Description:** Generates a new access token using a valid refresh token.  
 - **Role:** `[AllowAnonymous]`  
@@ -64,7 +83,7 @@ Welcome to the screenify-be wiki!
 
 ---
 
-### **5. Confirm Email**
+### **6. Confirm Email**
 `GET /api/account/confirm-email`  
 - **Description:** Confirms a user's email via a token.  
 - **Role:** `[AllowAnonymous]`  
@@ -80,7 +99,7 @@ Welcome to the screenify-be wiki!
 
 ---
 
-### **6. Change Password**
+### **7. Change Password**
 `POST /api/account/change-password`  
 - **Description:** Updates the authenticated user's password.  
 - **Role:** `[Authorize]`  
