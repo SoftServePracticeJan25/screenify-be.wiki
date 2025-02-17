@@ -554,14 +554,16 @@ Welcome to the screenify-be wiki!
   ```json
   [
     {
-      "id": 1,
-      "rating": 1,
-      "comment": "Great movie!",    
-      "creationTime": "2024-02-05T12:00:00Z",
+      "id": 3,
+      "rating": 6,
+      "comment": "Test",
+      "creationTime": "2025-02-05T01:59:19.992",
       "likes": 5,
-      "movieId":1,
-      "madeBy": "tempest"
-    }
+      "movieId": 1,
+      "madeBy": "TopTeamEver",
+      "appUserId": "0d6160b7-2332-407e-b4f0-14ff8a2b3137",
+      "photoUrl": ""
+    },
   ]
   ```
 
@@ -573,15 +575,17 @@ Welcome to the screenify-be wiki!
   - `id` (integer) - Review ID.
 - **Response:**
   ```json
-  {
-      "id": 1,
-      "rating": 1,
-      "comment": "Great movie!",    
-      "creationTime": "2024-02-05T12:00:00Z",
+     {
+      "id": 3,
+      "rating": 6,
+      "comment": "Test",
+      "creationTime": "2025-02-05T01:59:19.992",
       "likes": 5,
-      "movieId":1,
-      "madeBy": "tempest"
-    }
+      "movieId": 1,
+      "madeBy": "TopTeamEver",
+      "appUserId": "0d6160b7-2332-407e-b4f0-14ff8a2b3137",
+      "photoUrl": ""
+    },
   ```
 
 ### **3. Add a New Review**
