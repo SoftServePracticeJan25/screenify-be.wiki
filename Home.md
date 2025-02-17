@@ -740,11 +740,20 @@ Welcome to the screenify-be wiki!
   ```json
   [
     {
-      "id": 1,
-      "seatNum": 12,
-      "transactionId": 5,
-      "sessionId": 3
-    }
+      "id": 7,
+      "seatNum": 0,
+      "transactionId": 1,
+      "userId": "966adae2-cac5-407b-ae16-d8206fb9202b",
+      "sessionId": 2,
+      "transactionTime": "2025-02-05T12:46:00.499",
+      "movieId": 1,
+      "title": "The Matrix Reloaded",
+      "duration": 148,
+      "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjAxYjkxNjktYTU0YS00NjFhLWIyMDEtMzEzMTJjMzRkMzQ1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "startTime": "2025-02-05T12:38:29.76",
+      "price": 20,
+      "roomName": "Mirage"
+    },
   ]
   ```
 
@@ -757,11 +766,20 @@ Welcome to the screenify-be wiki!
 - **Response:**
   ```json
   {
-    "id": 1,
-    "seatNum": 12,
-    "transactionId": 5,
-    "sessionId": 3
-  }
+      "id": 7,
+      "seatNum": 0,
+      "transactionId": 1,
+      "userId": "966adae2-cac5-407b-ae16-d8206fb9202b",
+      "sessionId": 2,
+      "transactionTime": "2025-02-05T12:46:00.499",
+      "movieId": 1,
+      "title": "The Matrix Reloaded",
+      "duration": 148,
+      "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjAxYjkxNjktYTU0YS00NjFhLWIyMDEtMzEzMTJjMzRkMzQ1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "startTime": "2025-02-05T12:38:29.76",
+      "price": 20,
+      "roomName": "Mirage"
+    },
   ```
 
 ### **3. Purchase a Ticket**
